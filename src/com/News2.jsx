@@ -4,32 +4,41 @@ function News() {
   const API_KEY = import.meta.env.VITE_APIKEY;
   // console.log(API_KEY)
   const [news, setNews] = useState([]);
-  const [search, setSearch] = useState("");
+  // const [search, setSearch] = useState("");
   const [color, setColor] = useState("general");
+  // const getNews = async (category) => {
+  //   const response = await fetch(
+  //     `https://gnews.io/api/v4/top-headlines?category=${category}&lang=ko&apikey=${API_KEY}`,
+  //   );
+
+  //   const data = await response.json();
+  //   console.log(data);
+  //   // setNewsList(data.articles);
+  //   if (response.ok) {
+  //     setNews(data.articles || []);
+  //   } else {
+  //     console.log("API 오류:", data.errors);
+  //   }
+  // };
   const getNews = async (category) => {
-    const response = await fetch(
-      `https://gnews.io/api/v4/top-headlines?category=${category}&lang=ko&apikey=${API_KEY}`,
-    );
+    const url = `/api/news?category=${category}`;
 
-    const data = await response.json();
-    console.log(data);
-    // setNewsList(data.articles);
-    if (response.ok) {
-      setNews(data.articles || []);
-    } else {
-      console.log("API 오류:", data.errors);
-    }
-  };
-  const getNews2 = async (search) => {
-    let response = await fetch(
-      `https://gnews.io/api/v4/search?q=${search}&lang=ko&apikey=${API_KEY}`,
-    );
-    let data = await response.json();
+    const res = await fetch(url);
 
-    console.log("검색 응답:", data);
-    console.log("상태 코드:", response.status);
-    setNews(data.articles || []);
+    const data = await res.json();
+
+    setNews(data.articles);
   };
+  // const getNews2 = async (search) => {
+  //   let response = await fetch(
+  //     `https://gnews.io/api/v4/search?q=${search}&lang=ko&apikey=${API_KEY}`,
+  //   );
+  //   let data = await response.json();
+
+  //   console.log("검색 응답:", data);
+  //   console.log("상태 코드:", response.status);
+  //   setNews(data.articles || []);
+  // };
 
   useEffect(() => {
     getNews(`general`);
