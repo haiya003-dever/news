@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 function News() {
-  const API_KEY = import.meta.env.VITE_APIKEY;
   // console.log(API_KEY)
   const [news, setNews] = useState([]);
   // const [search, setSearch] = useState("");
@@ -21,13 +20,15 @@ function News() {
   //   }
   // };
   const getNews = async (category) => {
-    const url = `/api/news?category=${category}`;
+    const response = await fetch(`/api/news?category=${category}`);
 
-    const res = await fetch(url);
+    const data = await response.json();
 
-    const data = await res.json();
-
-    setNews(data.articles);
+    if (response.ok) {
+      setNews(data.articles || []);
+    } else {
+      console.log(data);
+    }
   };
   // const getNews2 = async (search) => {
   //   let response = await fetch(
