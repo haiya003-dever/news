@@ -47,7 +47,7 @@ function News() {
 
   return (
     <>
-      <h2>오늘의 주요 뉴스</h2>
+      <h2 className="title">오늘의 주요 뉴스</h2>
       <div className="buttonall">
         <button
           className={color == "general" ? "on" : "off"}

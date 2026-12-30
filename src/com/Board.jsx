@@ -4,7 +4,6 @@ import { db } from "../firebase";
 import { useState } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import List from "../com/List";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 function Board() {
   const [title, setTitle] = useState("");
@@ -21,7 +20,7 @@ function Board() {
   };
   return (
     <>
-      <h2>QnA</h2>
+      <h2 className="qna">QnA</h2>
       <Form onSubmit={handleSubmit}>
         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
           <Form.Label>제목</Form.Label>

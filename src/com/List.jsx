@@ -39,6 +39,16 @@ function List() {
                     ? post.content.slice(0, 22) + "..."
                     : post.content}
                 </h4>
+
+                <p>
+                  {post.createdAt?.toDate().toLocaleString("ko-KR").length > 21
+                    ? post.createdAt
+                        ?.toDate()
+                        .toLocaleString("ko-KR")
+                        .slice(0, 21)
+                    : post.createdAt?.toDate().toLocaleString("ko-KR")}
+                </p>
+
                 <div className="listBtn">
                   <Button
                     onClick={() => {
